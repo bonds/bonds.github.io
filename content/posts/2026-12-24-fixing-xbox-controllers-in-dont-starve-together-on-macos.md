@@ -1,7 +1,7 @@
 ---
 title: "Fixing Xbox Controllers in Don't Starve Together on macOS"
 date: 2026-12-24T14:25:00-08:00
-tags: [games, macos]
+tags: [games, writtenbyai]
 draft: false
 ---
 

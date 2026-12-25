@@ -1,11 +1,10 @@
 ---
 title: "Fixing Xbox Controllers in Don't Starve Together on macOS"
 date: 2026-12-24T14:25:00-08:00
-tags: [games, writtenbyai]
+tags: [games]
 draft: false
 ---
-
-I've been playing Don't Starve Together on a Mac with an Xbox Wireless Controller over Bluetooth. Steam and every other game I tried recognized it fine, but DST only offered Keyboard/Mouse in the Input Device setting, and the controller buttons did nothing.
+I'm keeping the dream alive and still playing Don't Starve Together with my family. These days I'm trying to use it to teach my kids about leadership: they have to make a plan, keep us working together, make sure everyone is having fun. But it's hard for me to have fun when I'm playing on my Mac, because my wireless Xbox controller, which works with DST under Windows, does not work as advertised on Mac. I can use the controller to control Steam, but DST doesn't see it.
 
 The DST client log had the clue:
 
@@ -14,7 +13,6 @@ The DST client log had the clue:
 [00:00:01]: Enumerated SDL joystick "Xbox Wireless Controller" ("Xbox Wireless Controller").
 [00:00:01]: ...not supported, no mapping available
 ```
-
 DST bundles SDL 2.0.10 and statically links it. That version's built-in controller database predates the Bluetooth Xbox Series controller GUID (`045e:0b13`, firmware 5.22, SDL GUID `030000005e040000130b000022050000`). SDL sees the joystick, but `SDL_GameControllerMappingForGUID()` returns NULL, so DST decides there's no usable controller. Steam Input doesn't help because DST talks to SDL directly.
 
 The fix is to give SDL the missing mapping through the `SDL_GAMECONTROLLERCONFIG` environment variable. The trick is getting that variable into DST when it's launched from Steam on macOS.
@@ -69,13 +67,11 @@ Create `~/.config/dst-controller/mappings.txt` with the mapping line for the con
 ```text
 030000005e040000130b000022050000,Xbox Series Controller,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Mac OS X,
 ```
-
 Then in Steam, open DST's Properties → General → Launch Options and set:
 
 ```text
 /Users/you/bin/dst-controller-wrapper %command%
 ```
-
 Launch the game. The Input Device setting should now offer the controller, and the buttons should work.
 
 ## Adapting it to another controller
